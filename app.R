@@ -957,7 +957,7 @@ server <- function(input, output, session) {
     content = function(file) {
       temp_html <- tempfile(fileext = ".html")
       htmlwidgets::saveWidget(
-        widget = plot_tmec_bar_chart_rx(), 
+        widget = plot_tmec_bar_chart_rx() |> 
         config(displayModeBar = FALSE) |> #quita la barra de íconos de plotly en la imagen
         htmlwidgets::prependContent(link_roboto) |> #agrega Roboto al HTML que se fotografía
         agregar_logo(), #agregar logo a descargas
@@ -1066,7 +1066,7 @@ server <- function(input, output, session) {
     content = function(file) {
       temp_html <- tempfile(fileext = ".html")
       htmlwidgets::saveWidget(
-        widget = plot_program_donut_rx(), 
+        widget = plot_program_donut_rx() |> 
         config(displayModeBar = FALSE) |> #quita la barra de íconos de plotly en la imagen
         htmlwidgets::prependContent(link_roboto) |>  #agrega Roboto al HTML que se fotografía
         layout(legend = list(y = 0.5, yanchor = "middle")) |> #leyenda al centro (solo descarga)
@@ -1250,7 +1250,7 @@ server <- function(input, output, session) {
     content = function(file) {
       temp_html <- tempfile(fileext = ".html")
       htmlwidgets::saveWidget(
-        widget = plot_top_products_rx(), 
+        widget = plot_top_products_rx() |> 
         config(displayModeBar = FALSE) |> #quita la barra de íconos de plotly en la imagen
         htmlwidgets::prependContent(link_roboto) |> #agrega Roboto al HTML que se fotografía
         agregar_logo(), #agregar logo a las descargas 
@@ -1413,7 +1413,7 @@ server <- function(input, output, session) {
     content = function(file) {
       temp_html <- tempfile(fileext = ".html")
       htmlwidgets::saveWidget(
-        widget = plot_top_countries_rx(), 
+        widget = plot_top_countries_rx() |> 
         config(displayModeBar = FALSE) |> #quita la barra de íconos de plotly en la imagen
         htmlwidgets::prependContent(link_roboto) |>  #agrega Roboto al HTML que se fotografía
         agregar_logo(), #agregar logo a las descargas
@@ -1860,7 +1860,7 @@ server <- function(input, output, session) {
     content = function(file) {
       temp_html <- tempfile(fileext = ".html")
       htmlwidgets::saveWidget(
-        widget = plot_trade_balance_rx(), 
+        widget = plot_trade_balance_rx() |> 
         config(displayModeBar = FALSE) |> #quita la barra de íconos de plotly en la imagen
         htmlwidgets::prependContent(link_roboto) |> #agrega Roboto al HTML que se fotografía
         agregar_logo(), #agregar el logo a las descargas
