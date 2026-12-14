@@ -4,8 +4,8 @@
 ## Autor: Sergio Iglesias - CEPCAN
 ## Fecha: 09/11/2026
 
-## Nuestro data set por países cubre el 73.5% de la base de importaciones del USITC a 8 dígitos (2026) 
-## 8471 (92.3%)
+## Nuestro data set por países cubre el 77.7% de la base de importaciones del USITC a 8 dígitos (2026) 
+## 8471 (95.4%)
 
 # Librerías ---------------------------------------------------------------
 {
@@ -126,29 +126,50 @@
 
 # Datos reales - 8hts - USITC septiembre 26 -------------------------------------
 #18 países seleccionados
-DATOS_USITC_BASE <- read_csv("InPutApp/data_panel_18_926.csv")
-DATOS_USITC_TOTALES <- read_csv("InPutApp/datos_global_18_926.csv")
+DATOS_USITC_BASE <- read_csv("InPutApp/data_panel_19_1026.csv")
+DATOS_USITC_TOTALES <- read_csv("InPutApp/datos_global_19_1026.csv")
 
 addResourcePath(prefix = "www", directoryPath = file.path(getwd(), "www"))
 
 # Interfaz de usuario (UI) ------------------------------------------------
 ### Colores
+## Esto fue una aportación de Arturo. El problema es que los colores con nombre no se tralsadaban en shiny, debemos ponerlos con el hex. 
 paleta_programas <- c(
-  "Sin programa" = "#d62728",
-  "GSP" = "#954e9b",
-  "AT Pharma" = "#e47c54",
-  "AT Civil Aircraft" = "lightblue",
-  "Origin Unknown" = "gray",
-  "T-MEC" = "#2ca02c",
-  "URC on Chemicals" = "#ffa600",
-  "USJTA" = "darkblue",
-  "KORUS FTA" = "#123160",
-  "CHILE FTA" = "cyan4",        
-  "COLOMBIA FTA" = "cyan4",
-  "CAFTA-DR+" = "#2ca02c",
-  "CAFTA-DR"  = "cyan4",               
-  "PERU FTA" = "cyan4"         
-) 
+  "Sin programa"      = "#d62728",
+  "GSP"               = "#954e9b",
+  "AT Pharma"         = "#e47c54",
+  "AT Civil Aircraft" = "#ADD8E6",   # antes "lightblue"
+  "Origin Unknown"    = "#BEBEBE",   # antes "gray"
+  "T-MEC"             = "#2ca02c",
+  "URC Chemicals"     = "#ffa600",   # antes "URC on Chemicals"
+  "USJTA"             = "#00008B",   # antes "darkblue"
+  "KORUS FTA"         = "#123160",
+  "CHILE FTA"         = "#008B8B",   # antes "cyan4"
+  "COLOMBIA FTA"      = "#008B8B",   # antes "cyan4"
+  "CAFTA-DR+"         = "#2ca02c",
+  "CAFTA-DR"          = "#008B8B",   # antes "cyan4"
+  "PERU FTA"          = "#008B8B"    # antes "cyan4"       
+)
+
+link_roboto <- tags$link(
+  rel  = "stylesheet",
+  href = "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+)  
+ # enlace a Roboto que se inyecta en el HTML de cada descarga HD
+logo_cepcan_uri <- base64enc::dataURI(file = "www/cepcan.png", mime = "image/png") 
+
+#logo CEPCAN como data URI para incrustarlo en el HTML de las descargas
+agregar_logo <- function(grafica, x = 1, y = 1, y_anchor = "bottom", tamano = 0.16) { #logo en descargas; posición configurable
+  grafica |> layout(images = list(list(
+    source  = logo_cepcan_uri,
+    xref    = "paper", yref = "paper",
+    x       = x,       y    = y,
+    xanchor = "right", yanchor = y_anchor,
+    sizex   = tamano,  sizey = tamano,
+    opacity = 0.9,
+    layer   = "above"
+  )))
+}
 
 # UI ----------------------------------------------------------------------
 ui <- dashboardPage(
@@ -937,6 +958,9 @@ server <- function(input, output, session) {
       temp_html <- tempfile(fileext = ".html")
       htmlwidgets::saveWidget(
         widget = plot_tmec_bar_chart_rx(), 
+        config(displayModeBar = FALSE) |> #quita la barra de íconos de plotly en la imagen
+        htmlwidgets::prependContent(link_roboto) |> #agrega Roboto al HTML que se fotografía
+        agregar_logo(), #agregar logo a descargas
         file = temp_html, 
         selfcontained = TRUE
       )
@@ -946,7 +970,8 @@ server <- function(input, output, session) {
         file = file,
         vwidth = 1600,   
         vheight = 800,  
-        zoom = 2        
+        zoom = 2,
+        delay = 1        
       )
     } 
   )
@@ -1042,6 +1067,10 @@ server <- function(input, output, session) {
       temp_html <- tempfile(fileext = ".html")
       htmlwidgets::saveWidget(
         widget = plot_program_donut_rx(), 
+        config(displayModeBar = FALSE) |> #quita la barra de íconos de plotly en la imagen
+        htmlwidgets::prependContent(link_roboto) |>  #agrega Roboto al HTML que se fotografía
+        layout(legend = list(y = 0.5, yanchor = "middle")) |> #leyenda al centro (solo descarga)
+        agregar_logo(x = 1.1, y = 1, y_anchor = "top", tamano = 0.12), #logo esquina superior derecha
         file = temp_html, 
         selfcontained = TRUE
       )
@@ -1051,7 +1080,8 @@ server <- function(input, output, session) {
         file = file,
         vwidth = 1600,   
         vheight = 800,  
-        zoom = 2        
+        zoom = 2,
+        delay = 1        
       )
     } 
   )
@@ -1221,6 +1251,9 @@ server <- function(input, output, session) {
       temp_html <- tempfile(fileext = ".html")
       htmlwidgets::saveWidget(
         widget = plot_top_products_rx(), 
+        config(displayModeBar = FALSE) |> #quita la barra de íconos de plotly en la imagen
+        htmlwidgets::prependContent(link_roboto) |> #agrega Roboto al HTML que se fotografía
+        agregar_logo(), #agregar logo a las descargas 
         file = temp_html, 
         selfcontained = TRUE
       )
@@ -1230,7 +1263,8 @@ server <- function(input, output, session) {
         file = file,
         vwidth = 1600,   
         vheight = 800,  
-        zoom = 2        
+        zoom = 2,
+        delay = 1        
       )
     } 
   )
@@ -1380,6 +1414,9 @@ server <- function(input, output, session) {
       temp_html <- tempfile(fileext = ".html")
       htmlwidgets::saveWidget(
         widget = plot_top_countries_rx(), 
+        config(displayModeBar = FALSE) |> #quita la barra de íconos de plotly en la imagen
+        htmlwidgets::prependContent(link_roboto) |>  #agrega Roboto al HTML que se fotografía
+        agregar_logo(), #agregar logo a las descargas
         file = temp_html, 
         selfcontained = TRUE
       )
@@ -1389,7 +1426,8 @@ server <- function(input, output, session) {
         file = file,
         vwidth = 1600,   
         vheight = 800,  
-        zoom = 2        
+        zoom = 2,
+        delay = 1        
       )
     } 
   )
@@ -1823,6 +1861,9 @@ server <- function(input, output, session) {
       temp_html <- tempfile(fileext = ".html")
       htmlwidgets::saveWidget(
         widget = plot_trade_balance_rx(), 
+        config(displayModeBar = FALSE) |> #quita la barra de íconos de plotly en la imagen
+        htmlwidgets::prependContent(link_roboto) |> #agrega Roboto al HTML que se fotografía
+        agregar_logo(), #agregar el logo a las descargas
         file = temp_html, 
         selfcontained = TRUE
       )
@@ -1832,7 +1873,8 @@ server <- function(input, output, session) {
         file = file,
         vwidth = 1600,   
         vheight = 800,  
-        zoom = 2        
+        zoom = 2,
+        delay = 1        
       )
     }
   )
